@@ -8,6 +8,15 @@
   </head>
   <body>
     <header>
+      <div class="auth-controls">
+        <span id="auth-status" class="auth-status">Browsing as Consultant</span>
+        <button id="auth-button" class="auth-button" type="button" title="Practice lead login">
+          Login
+        </button>
+        <button id="logout-button" class="auth-button hidden" type="button" title="Log out">
+          Logout
+        </button>
+      </div>
       <div class="header-content">
         <img src="https://colby-timm.github.io/images/byte-teacher.png" alt="Byte mascot" class="mascot" />
         <div class="header-text">
@@ -27,7 +36,7 @@
       </section>
 
       <section id="register-container">
-        <h3>Register Your Expertise</h3>
+        <h3 id="register-heading">Request Capability Registration</h3>
         <form id="register-form">
           <div class="form-group">
             <label for="email">Consultant Email:</label>
@@ -40,11 +49,39 @@
               <!-- Capability options will be loaded here -->
             </select>
           </div>
-          <button type="submit">Register Expertise</button>
+          <button id="register-submit" type="submit">Submit Request</button>
         </form>
         <div id="message" class="hidden"></div>
       </section>
+
+      <section id="approvals-container" class="hidden">
+        <h3>Pending Approvals</h3>
+        <div id="pending-list">
+          <p>No pending approvals.</p>
+        </div>
+      </section>
     </main>
+
+    <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+      <div class="modal-content">
+        <h3 id="login-modal-title">Practice Lead Login</h3>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required placeholder="practice.lead" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" required placeholder="Enter your password" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="modal-primary">Log In</button>
+            <button id="cancel-login" type="button" class="modal-secondary">Cancel</button>
+          </div>
+        </form>
+        <p class="demo-creds">Demo credentials: practice.lead / SlalomLead!2026</p>
+      </div>
+    </div>
 
     <footer>
       <div class="footer-content">

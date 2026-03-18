@@ -1,0 +1,14 @@
+{
+  "practice_leads": [
+    {
+      "username": "practice.lead",
+      "password_hash": "2582f940b7b4798f3d0596a1b2b75eca8ce988486da0fd4fe933659717c46541",
+      "salt": "a2d52bb302a4f762bceb12685f8b53d4",
+      "role": "practice_lead",
+      "practice_areas": ["*"],
+      "approval_workflows": [
+        "consultant_registration"
+      ]
+    }
+  ]
+}

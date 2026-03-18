@@ -16,6 +16,7 @@ body {
 }
 
 header {
+  position: relative;
   text-align: center;
   padding: 20px 0;
   margin-bottom: 30px;
@@ -31,6 +32,34 @@ header {
   justify-content: center;
   gap: 20px;
   flex-wrap: wrap;
+}
+
+.auth-controls {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-status {
+  font-size: 0.9rem;
+  color: #e3f2fd;
+}
+
+.auth-button {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.auth-button:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .mascot {
@@ -159,6 +188,46 @@ section h3 {
   font-weight: bold;
 }
 
+.pending-item {
+  border: 1px solid #d0e4ff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f8fbff;
+}
+
+.pending-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.approve-btn,
+.reject-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.approve-btn {
+  background: #2e7d32;
+}
+
+.approve-btn:hover {
+  background: #1b5e20;
+}
+
+.reject-btn {
+  background: #c62828;
+}
+
+.reject-btn:hover {
+  background: #8e0000;
+}
+
 .delete-btn:hover {
   background: linear-gradient(135deg, #d32f2f, #b71c1c);
   transform: scale(1.05);
@@ -240,6 +309,62 @@ button[type="submit"]:hover {
   display: none;
 }
 
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.modal-primary,
+.modal-secondary {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-primary {
+  background: #003d7a;
+  color: white;
+}
+
+.modal-secondary {
+  background: #eceff1;
+  color: #334;
+}
+
+.demo-creds {
+  margin-top: 12px;
+  color: #455a64;
+  font-size: 0.9rem;
+}
+
 footer {
   text-align: center;
   margin-top: 30px;
@@ -287,6 +412,12 @@ footer {
 
 /* Responsive design improvements */
 @media (max-width: 768px) {
+  .auth-controls {
+    position: static;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
   .header-content {
     flex-direction: column;
     gap: 10px;
